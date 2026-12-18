@@ -1,7 +1,10 @@
-import { AddRounded, Favorite, StarRounded } from "@mui/icons-material";
-import clsx from "clsx";
 import { useState } from "react";
+import { AddRounded, Favorite, StarRounded } from "@mui/icons-material";
 import { useAppState } from "../context";
+
+function classNames(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
 
 function ItemCard({ item }) {
   const { id, imgSrc, name, price, ratings } = item;
@@ -10,18 +13,17 @@ function ItemCard({ item }) {
   const [isFavorite, setIsFavorite] = useState(false);
   const [currentValue, setCurrentValue] = useState(Math.floor(ratings));
 
-
   return (
     <div className="itemCard" id={id}>
       <div
-        className={clsx("isFavourite", isFavorite && "active")}
+        className={classNames("isFavourite", isFavorite && "active")}
         onClick={() => setIsFavorite(!isFavorite)}
       >
         <Favorite />
       </div>
 
       <div className="imgBox">
-        <img src={imgSrc} alt="" className="itemImg" />
+        <img src={imgSrc} alt={name} className="itemImg" />
       </div>
 
       <div className="itemContent">

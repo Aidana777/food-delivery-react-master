@@ -1,5 +1,16 @@
 import { createContext, useContext } from "react";
 
-export const AppContext = createContext();
+const noop = () => {};
+
+export const AppContext = createContext({
+  cart: [],
+  cartItemCount: 0,
+  addToCart: noop,
+  removeFromCart: noop,
+  cartTotal: 0,
+  data: [],
+  search: "",
+  setSearch: noop,
+});
 
 export const useAppState = () => useContext(AppContext);

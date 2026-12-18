@@ -1,4 +1,3 @@
-
 import { AddRounded, RemoveRounded } from "@mui/icons-material";
 import { useAppState } from "../context";
 
@@ -6,12 +5,12 @@ function CartItem({ item }) {
   const { id, name, imgSrc, quantity, price } = item;
   const { addToCart, removeFromCart } = useAppState();
 
-  const totalPrice = quantity * price;
+  const totalPrice = (price * quantity).toFixed(2);
 
   return (
     <div className="cartItem" id={id}>
       <div className="imgBox">
-        <img src={imgSrc} alt="" />
+        <img src={imgSrc} alt={name} />
       </div>
       <div className="itemSection">
         <h2 className="itemName">{name}</h2>
@@ -36,4 +35,5 @@ function CartItem({ item }) {
     </div>
   );
 }
-export default CartItem
+
+export default CartItem;
