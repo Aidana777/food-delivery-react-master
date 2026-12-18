@@ -1,8 +1,9 @@
 import { SearchRounded, ShoppingCartRounded } from "@mui/icons-material";
 import { useAppState } from "../context";
+import userAvatar from "../assets/images/user_avatar_1797594845764.jpg";
 
 function Header({ userName = "Guest" }) {
-  const { cartItemCount, search, setSearch } = useAppState();
+  const { cartItemCount, search, setSearch, toggleCart } = useAppState();
   const hasItems = cartItemCount > 0;
 
   return (
@@ -18,19 +19,21 @@ function Header({ userName = "Guest" }) {
         />
       </div>
 
-      <div className="shoppingCart" aria-label={`${cartItemCount} items in cart`}>
+      <button
+        type="button"
+        className="shoppingCart"
+        onClick={toggleCart}
+        aria-label={`Toggle cart (${cartItemCount} items in cart)`}
+      >
         <ShoppingCartRounded className="cart" />
         <div className={hasItems ? "cart_content" : "noCartItem"}>
           <p>{cartItemCount}</p>
         </div>
-      </div>
+      </button>
 
       <div className="profileContainer">
         <div className="imgBox">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/food-delivery-37c59.appspot.com/o/Images%2Fprofile.jpg?alt=media&token=36821495-39b9-4145-bde3-16c47c6ff937"
-            alt={`${userName}'s profile`}
-          />
+          <img src={userAvatar} alt={`${userName}'s profile`} />
         </div>
         <h2 className="userName">{userName}</h2>
       </div>

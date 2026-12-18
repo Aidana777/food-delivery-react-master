@@ -8,6 +8,7 @@ import CartItem from "./components/CartItem";
 import MenuCard from "./components/MenuCard";
 import SubMenuContainer from "./components/SubMenuContainer";
 import ItemCard from "./components/ItemCard";
+import deliveryCourierImg from "./assets/images/delivery_courier_1797594847018.jpg";
 import "./index.css";
 
 const userName = "Aidana";
@@ -17,6 +18,10 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState(null);
   const [orderMessage, setOrderMessage] = useState("");
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const toggleCart = () => setIsCartOpen((prev) => !prev);
+  const closeCart = () => setIsCartOpen(false);
 
   const addToCart = (newItem) => {
     setOrderMessage("");
@@ -95,6 +100,9 @@ export default function App() {
     data: visibleItems,
     search,
     setSearch,
+    isCartOpen,
+    toggleCart,
+    closeCart,
   };
 
   return (
@@ -107,7 +115,7 @@ export default function App() {
             <div className="banner">
               <BannerName name={userName} discount={"20"} more={"#menu"} />
               <img
-                src="https://firebasestorage.googleapis.com/v0/b/food-delivery-37c59.appspot.com/o/Images%2Fdelivery.png?alt=media&token=69b9823d-96df-452a-bd4e-14d27a4cc337"
+                src={deliveryCourierImg}
                 alt="Food delivery courier"
                 className="deliveryPic"
               />
@@ -145,7 +153,23 @@ export default function App() {
             </div>
           </div>
 
-          <div className="rightMenu">
+          {isCartOpen && (
+            <div
+              className="cartBackdrop"
+              onClick={closeCart}
+              aria-hidden="true"
+            />
+          )}
+
+          <div className={`rightMenu ${isCartOpen ? "active" : ""}`}>
+            <button
+              type="button"
+              className="cartCloseBtn"
+              onClick={closeCart}
+              aria-label="Close cart"
+            >
+              ×
+            </button>
             <div className="debitCardContainer">
               <div className="debitCard">
                 <DebitCard />

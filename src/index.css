@@ -6,6 +6,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
@@ -31,23 +35,14 @@ img {
   max-width: 100%;
 }
 .inputBox {
-
-  background:black;
-
-
-
-
   background: #ffffff;
-
   border-radius: 25px;
   display: flex;
   align-items: center;
   overflow: hidden;
   padding: 8px 15px;
-  width: 120px;
-
-
-  box-shadow: 0px 0px 20px rgb(0, 0, 0);
+  width: 140px;
+  box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.12);
   z-index: 1;
 }
 
@@ -99,14 +94,13 @@ header {
   top: 0;
   left: 0;
   z-index: 101;
-  box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.912);
+  box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.12);
 }
 
 .logo {
   min-width: 40px;
   width: 50px;
 }
-
 
 .shoppingCart {
   position: relative;
@@ -115,6 +109,9 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .shoppingCart .cart {
@@ -138,8 +135,9 @@ header {
 }
 
 .shoppingCart .cart_content p {
-  font-weight: 500;
-  color: #f9f9fb;
+  font-weight: 600;
+  font-size: 12px;
+  color: #2a2b3c;
 }
 
 .shoppingCart .noCartItem {
@@ -208,20 +206,22 @@ main {
   width: 100%;
   height: 130px;
   border-radius: 10px;
-  background: url("https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.eatthis.com%2Foldest-fast-food-chains-america%2F&psig=AOvVaw1KzIoycoCVXtioVbIZE_b7&ust=1653146571864000&source=images&cd=vfe&ved=0CAkQjRxqFwoTCJCWuYOx7vcCFQAAAAAdAAAAABAP")
-    no-repeat center;
-  background-size: cover;
+  background: #ffe8cc;
   position: relative;
   display: flex;
   align-items: center;
   padding: 0px 10px;
+  overflow: hidden;
 }
 
 .deliveryPic {
   position: absolute;
-  right: -60px;
-  bottom: -10px;
-  width: 240px;
+  right: 10px;
+  bottom: 0;
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .bannerContent {
@@ -279,6 +279,13 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.subMenuContianer .viewAll {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .subMenuContianer h3 {
@@ -438,6 +445,10 @@ main {
   top: 80px;
   right: 10px;
   transition: 0.5s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
 }
 
 .isFavourite .MuiSvgIcon-root {
@@ -455,22 +466,25 @@ main {
   top: -10px;
   width: 100px;
   height: 100px;
-  border-radius: 100vw;
+  border-radius: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .itemCard .imgBox img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   border-radius: 20px;
 }
 
 .itemImg {
-  width: 60%;
-  position: absolute;
-  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .itemContent {
@@ -492,6 +506,10 @@ main {
   align-items: center;
 }
 
+.itemContent .bottom .ratings .rating {
+  cursor: pointer;
+}
+
 .itemContent .bottom .rating .MuiSvgIcon-root {
   font-size: 14px;
 }
@@ -509,6 +527,7 @@ main {
   background: #f8901c;
   width: 25px;
   height: 25px;
+  border: none;
   border-radius: 100%;
   display: flex;
   justify-content: center;
@@ -530,25 +549,55 @@ main {
   color: #373848 !important;
 }
 
+.cartBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 104;
+}
+
 .rightMenu {
   width: 350px;
-  height: calc(100% - 55px);
-  background: rgba(255, 255, 255, 0.167);
+  max-width: 100vw;
+  height: calc(100vh - 60px);
+  background: #faf9fb;
   position: fixed;
   right: 0;
-  top: 55px;
+  top: 60px;
   z-index: 105;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 20px 10px;
+  overflow-y: auto;
   transform: translateX(200%);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.15);
 }
 
 .rightMenu.active {
   transform: translateX(0%);
+}
+
+.cartCloseBtn {
+  align-self: flex-end;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  line-height: 1;
+  color: #2a2b3c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.cartCheckOutContainer {
+  width: 100%;
 }
 
 .debitCardContainer {
@@ -777,7 +826,7 @@ main {
   margin-left: auto;
 }
 
-.cartItem .itemPrice .dolorSign {
+.cartItem .itemPrice .dollarSign {
   font-size: 12px;
   color: #f8901c;
 }
@@ -824,6 +873,32 @@ main {
   font-size: 18px;
   font-weight: 600;
   letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.checkOut:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.emptyMenu,
+.emptyCart {
+  text-align: center;
+  color: #787a84;
+  font-size: 14px;
+  padding: 32px 12px;
+}
+
+.orderMessage {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #e8f8ed;
+  color: #1f6e38;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
 }
 
 .addSomeItem {
@@ -862,8 +937,10 @@ main {
   }
 
   .deliveryPic {
-    bottom: -13px;
-    width: 278px;
+    right: 20px;
+    bottom: 0;
+    width: 155px;
+    height: 155px;
   }
 
   .bannerContent h3 {
@@ -886,11 +963,16 @@ main {
   .mainContainer {
     padding: 10px 30px;
   }
+  .cartBackdrop,
+  .cartCloseBtn {
+    display: none;
+  }
   .rightMenu {
     position: fixed;
     z-index: 1;
     transform: translateX(0%);
-    top: unset;
+    top: 60px;
+    height: calc(100vh - 60px);
     padding: 20px 15px;
   }
   .itemCard {

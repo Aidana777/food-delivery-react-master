@@ -6,11 +6,27 @@ function DebitCard({
 }) {
   return (
     <div className="cardGroup">
-      <img
-        src="https://firebasestorage.googleapis.com/v0/b/food-delivery-37c59.appspot.com/o/Images%2FVisaLogo.png?alt=media&token=d6cac80d-a066-4388-97c2-9a57acfe4266"
-        alt="Visa"
+      <svg
         className="cardLogo"
-      />
+        viewBox="0 0 80 26"
+        role="img"
+        aria-label="Visa"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <text
+          x="0"
+          y="21"
+          fill="#ffffff"
+          fontFamily="Poppins, Arial, sans-serif"
+          fontWeight="800"
+          fontStyle="italic"
+          fontSize="24"
+          letterSpacing="1"
+        >
+          VISA
+        </text>
+      </svg>
 
       <div className="card_number">{cardNumber}</div>
       <div className="card_name">{cardName}</div>

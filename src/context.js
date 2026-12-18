@@ -11,6 +11,9 @@ export const AppContext = createContext({
   data: [],
   search: "",
   setSearch: noop,
+  isCartOpen: false,
+  toggleCart: noop,
+  closeCart: noop,
 });
 
 export const useAppState = () => useContext(AppContext);
